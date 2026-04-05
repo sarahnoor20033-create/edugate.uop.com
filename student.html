@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة الطالب - جامعة البتراء</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --uop-teal: #00877d;
+            --uop-dark: #006b63;
+            --bg-gray: #f4f6f9;
+            --border: #e1e1e1;
+        }
+
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; padding: 0; }
+
+        body { background-color: var(--bg-gray); color: #333; line-height: 1.6; }
+
+        /* --- الهيدر العلوي --- */
+        header {
+            background-color: var(--uop-teal);
+            height: 55px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 15px;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .user-info { display: flex; align-items: center; gap: 15px; font-size: 13px; }
+        .user-info i { cursor: pointer; position: relative; }
+        .badge { position: absolute; top: -8px; right: -8px; background: #ff9800; color: white; border-radius: 50%; padding: 1px 5px; font-size: 10px; }
+
+        /* --- شريط العنوان --- */
+        .breadcrumb {
+            background: white;
+            padding: 10px 20px;
+            font-size: 13px;
+            color: var(--uop-teal);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* --- الهيكل الرئيسي --- */
+        .wrapper { display: flex; flex-direction: row; }
+
+        /* السايدبار (يظهر بوضوح في الكمبيوتر ويختفي أو يصغر في الموبايل) */
+        .sidebar {
+            width: 50px;
+            background: white;
+            border-left: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 20px;
+            gap: 25px;
+            min-height: calc(100vh - 55px);
+        }
+        .sidebar i { color: #888; font-size: 20px; cursor: pointer; }
+
+        /* المحتوى */
+        .content { flex: 1; padding: 15px; max-width: 1200px; margin: 0 auto; }
+
+        /* المربعات الملونة */
+        .top-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .card {
+            border-radius: 6px;
+            padding: 15px;
+            color: white;
+            height: 100px;
+            position: relative;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .green-card { background: linear-gradient(135deg, #43e97b, #38f9d7); }
+        .red-card { background: linear-gradient(135deg, #ff9a9e, #fecfef); }
+        .card-num { font-size: 28px; position: absolute; bottom: 10px; left: 15px; font-weight: 300; }
+
+        /* صناديق البيانات */
+        .panel {
+            background: white;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+        .panel-title {
+            background: var(--uop-teal);
+            color: white;
+            padding: 10px 15px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* معلومات الطالب */
+        .profile-flex {
+            display: flex;
+            padding: 20px;
+            gap: 20px;
+            align-items: flex-start;
+        }
+        .avatar-box { text-align: center; }
+        .avatar-circle {
+            width: 80px; height: 80px;
+            background: #eee; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 10px; border: 1px solid #ddd;
+            overflow: hidden;
+        }
+        .avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .details-grid { flex: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; font-size: 13px; }
+        .info-row { border-bottom: 1px solid #f8f8f8; padding: 4px 0; }
+        .info-row b { color: #666; width: 100px; display: inline-block; }
+
+        /* الجدول */
+        .table-responsive { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; min-width: 600px; font-size: 12px; }
+        th { background: #f9f9f9; padding: 12px; border: 1px solid #eee; }
+        td { padding: 10px; border: 1px solid #eee; text-align: center; }
+        .time-text { color: #777; font-size: 11px; }
+
+        /* الدوائر الأكاديمية */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            padding: 20px;
+            gap: 15px;
+            text-align: center;
+        }
+        .stat-item { display: flex; flex-direction: column; align-items: center; }
+        .circle {
+            width: 80px; height: 80px;
+            border-radius: 50%; border: 6px solid #eee;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: bold; font-size: 18px; margin-bottom: 10px;
+        }
+        .c-purple { border-color: #9b59b6; color: #9b59b6; }
+        .c-pink { border-color: #e91e63; color: #e91e63; }
+        .c-teal { border-color: #1abc9c; color: #1abc9c; }
+        .c-blue { border-color: #3498db; color: #3498db; }
+
+        /* الموبايل */
+        @media (max-width: 768px) {
+            .sidebar { display: none; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .profile-flex { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="user-info">
+            <span>202110317</span>
+            <span>طالب</span>
+            <i><i class="fa-regular fa-bell"></i><span class="badge">1</span></i>
+            <i class="fa-regular fa-envelope"></i>
+        </div>
+        <div style="font-weight: bold;">البوابة الإلكترونية</div>
+    </header>
+
+    <div class="breadcrumb">
+        <i class="fa-solid fa-house"></i> الصفحة الرئيسية > البوابة الإلكترونية
+    </div>
+
+    <div class="wrapper">
+        <main class="content">
+            
+            <div class="top-cards">
+                <div class="card green-card">
+                    <p>الواجب الدراسي</p>
+                    <span class="card-num">0</span>
+                </div>
+                <div class="card red-card">
+                    <p>الرسائل</p>
+                    <span class="card-num">0</span>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-title">معلومات الطالب</div>
+                <div class="profile-flex">
+                    <div class="avatar-box">
+                        <div class="avatar-circle">
+                            <img src="C:\Users\PC\Downloads\WhatsApp Image 2026-04-05 at 11.09.16 PM.jpeg">
+                        </div>
+                        <p style="font-size: 12px; color: #888;">202410245</p>
+                        <p style="font-weight: bold; font-size: 14px;">سارة نور الدين الشواوره</p>
+                    </div>
+                    <div class="details-grid">
+                        <div class="info-row"><b>الكلية:</b> العلوم الإدارية والمالية</div>
+                        <div class="info-row"><b>التخصص:</b> علم بيانات و الذكاء الأصطناعي</div>
+                        <div class="info-row"><b>الحالة:</b> منتظم</div>
+                        <div class="info-row"><b>المرشد:</b> د. نسيم مطر</div>
+                        <div class="info-row"><b>الفصل:</b> الفصل الثاني 2026/2025</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-title">جدول الطالب</div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>رمز المقرر</th>
+                                <th>اسم المقرر</th>
+                                <th>الشعبة</th>
+                                <th>القاعة</th>
+                                <th>الوقت</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>301372</td>
+                                <td>ذكاء اصطناعي</td>
+                                <td>2</td>
+                                <td>9318</td>
+                                <td class="time-text">[12:30-13:30] ن<br>وجاهي ر وجاهي س</td>
+                            </tr>
+
+ <tr>
+                                <td>301372</td>
+                                <td>علم بيانات</td>
+                                <td>2</td>
+                                <td>9318</td>
+                                <td class="time-text">[12:30-13:30] ن<br>وجاهي ر وجاهي س</td>
+                            </tr>
+                            <tr>
+                                <td>302111</td>
+                                <td>مبادئ الإحصاء</td>
+                                <td>4</td>
+                                <td>9121</td>
+                                <td class="time-text">[09:30-10:30] ن<br>وجاهي ر وجاهي س</td>
+                            </tr>
+                            <tr>
+                                <td>307201</td>
+                                <td>تعلم العميق</td>
+                                <td>2</td>
+                                <td>9120</td>
+                                <td class="time-text">[11:00-12:00] ن<br>وجاهي ر وجاهي س</td>
+                            </tr>
+                            <tr>
+                                <td>307204</td>
+                                <td>مقدمة قواعد البيانات</td>
+                                <td>3</td>
+                                <td>9120</td>
+                                <td class="time-text">[10:00-11:00] ح<br>وجاهي ت وجاهي خ</td>
+                            </tr>
+                            <tr>
+                                <td>9300105</td>
+                                <td>الريادة والابتكار</td>
+                                <td>7</td>
+                                <td>0</td>
+                                <td class="time-text">[19:00-20:00] ن<br>إلكتروني كامل</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-title">معلومات الطالب الأكاديمية</div>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="circle c-purple">3</div>
+                        <span style="font-size: 11px;">مستوى الطالب</span>
+                    </div>
+                    <div class="stat-item">
+                        <div class="circle c-pink">81%</div>
+                        <span style="font-size: 11px;">إنجاز الخطة</span>
+                    </div>
+                    <div class="stat-item">
+                        <div class="circle c-teal">3.05</div>
+                        <span style="font-size: 11px;">المعدل التراكمي</span>
+                    </div>
+                    <div class="stat-item">
+                        <div class="circle c-blue">17</div>
+                        <span style="font-size: 11px;">ترتيب الدفعة</span>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <aside class="sidebar">
+            <i class="fa-solid fa-house-user"></i>
+            <i class="fa-solid fa-file-invoice"></i>
+            <i class="fa-solid fa-calendar-check"></i>
+            <i class="fa-solid fa-users-gear"></i>
+        </aside>
+    </div>
+
+</body>
+</html>
